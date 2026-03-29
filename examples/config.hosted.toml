@@ -1,0 +1,67 @@
+[llm]
+provider = "openai_compatible"
+base_url = "https://api.openai.com/v1"
+api_key = "env:OPENAI_API_KEY"
+model = "gpt-4.1-mini"
+temperature = 0.1
+max_tokens = 2200
+timeout_seconds = 90
+
+[thinking]
+planner = false
+extractor = false
+synthesizer = false
+judge = false
+
+[ui]
+title = "Deep Research Workbench"
+subtitle = "Hosted OpenAI models for interactive research threads."
+max_context_turns = 4
+
+[[ui.model_profiles]]
+id = "gpt-5.4-mini"
+label = "GPT-5.4 Mini"
+description = "Higher-quality planning and synthesis for research-heavy questions."
+
+[ui.model_profiles.llm]
+provider = "openai_compatible"
+base_url = "https://api.openai.com/v1"
+api_key = "env:OPENAI_API_KEY"
+model = "gpt-5.4-mini"
+temperature = 0.1
+max_tokens = 2200
+timeout_seconds = 120
+
+[[ui.model_profiles]]
+id = "gpt-4o-mini"
+label = "GPT-4o Mini"
+description = "Lower-cost hosted model for lighter research loops."
+
+[ui.model_profiles.llm]
+provider = "openai_compatible"
+base_url = "https://api.openai.com/v1"
+api_key = "env:OPENAI_API_KEY"
+model = "gpt-4o-mini"
+temperature = 0.1
+max_tokens = 2200
+timeout_seconds = 120
+
+[search]
+provider = "tavily"
+api_key = "env:TAVILY_API_KEY"
+base_url = "https://api.tavily.com/search"
+search_depth = "advanced"
+max_results_per_query = 5
+timeout_seconds = 45
+
+[research]
+max_subquestions = 5
+max_queries = 6
+fetch_top_k = 10
+max_sources = 6
+min_source_chars = 500
+max_source_chars = 12000
+max_evidence_per_source = 5
+fetch_concurrency = 4
+extraction_concurrency = 3
+user_agent = "DeepResearchBot/0.1 (+https://example.local/deepresearch)"

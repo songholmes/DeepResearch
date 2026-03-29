@@ -1,0 +1,92 @@
+[paths]
+artifacts_dir = "benchmark_artifacts/default"
+
+[prepare]
+reference_app_config = "examples/config.hosted.toml"
+top_k = 12
+overwrite = false
+
+[runtime]
+seed = 42
+max_sources = 6
+max_source_chars = 12000
+temperature = 0.0
+calibration_samples_per_model = 10
+
+[runtime.thinking]
+planner = false
+extractor = false
+synthesizer = false
+judge = false
+
+[[models]]
+id = "gpt-5.4-mini"
+label = "GPT-5.4 Mini"
+provider = "openai_compatible"
+base_url = "https://api.openai.com/v1"
+api_key = "env:OPENAI_API_KEY"
+model = "gpt-5.4-mini"
+temperature = 0.0
+max_tokens = 2200
+timeout_seconds = 120
+input_cost_per_million = 0.75
+output_cost_per_million = 4.5
+
+[[models]]
+id = "gpt-4o-mini"
+label = "GPT-4o Mini"
+provider = "openai_compatible"
+base_url = "https://api.openai.com/v1"
+api_key = "env:OPENAI_API_KEY"
+model = "gpt-4o-mini"
+temperature = 0.0
+max_tokens = 2200
+timeout_seconds = 120
+input_cost_per_million = 0.15
+output_cost_per_million = 0.6
+
+[[models]]
+id = "qwen3.5-9b"
+label = "Qwen3.5 9B"
+provider = "openai_compatible"
+base_url = "http://127.0.0.1:11434/v1"
+api_key = "ollama"
+model = "qwen3.5:9b"
+temperature = 0.0
+max_tokens = 2200
+timeout_seconds = 180
+input_cost_per_million = 0.0
+output_cost_per_million = 0.0
+endpoint_label = "ollama"
+hardware_label = "local-ollama"
+quantization = "Q4_K_M"
+
+[[models]]
+id = "qwen3-8b"
+label = "Qwen3 8B"
+provider = "openai_compatible"
+base_url = "http://127.0.0.1:11434/v1"
+api_key = "ollama"
+model = "qwen3:8b"
+temperature = 0.0
+max_tokens = 2200
+timeout_seconds = 180
+input_cost_per_million = 0.0
+output_cost_per_million = 0.0
+endpoint_label = "ollama"
+hardware_label = "local-ollama"
+quantization = "Q4_K_M"
+
+[judge]
+id = "gpt-5.4-judge"
+label = "GPT-5.4 Judge"
+provider = "openai_compatible"
+base_url = "https://api.openai.com/v1"
+api_key = "env:OPENAI_API_KEY"
+model = "gpt-5.4"
+temperature = 0.0
+max_tokens = 1800
+timeout_seconds = 120
+input_cost_per_million = 2.5
+output_cost_per_million = 15.0
+enabled = true
